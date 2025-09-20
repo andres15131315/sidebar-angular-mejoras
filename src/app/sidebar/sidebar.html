@@ -1,0 +1,44 @@
+<div class="sidebar" [class.active]="active">
+  <!-- Botón cerrar -->
+  <div class="menutoggle" (click)="closeSidebar()"></div>
+
+  <ul>
+    <li class="logo" style="--bg:#333;">
+      <a href="#">
+        <div class="icon"><ion-icon name="logo-apple"></ion-icon></div>
+        <div class="text">Website Logo</div>
+      </a>
+    </li>
+
+    <!-- Lista de menús -->
+    <li *ngFor="let item of menuItems" 
+        [style.--bg]="item.bg"
+        [class.active]="activeItem === item.text"
+        (click)="setActive(item.text)">
+      <a href="#">
+        <div class="icon"><ion-icon [name]="item.icon"></ion-icon></div>
+        <div class="text">{{ item.text }}</div>
+      </a>
+    </li>
+
+    <!-- Perfil -->
+    <li class="bottom" style="--bg:#333;">
+      <a href="#">
+        <div class="icon">
+          <div class="imgBx">
+            <img [src]="'assets/alya.jpg'" alt="perfil">
+          </div>
+        </div>
+        <div class="text">Andres</div>
+      </a>
+    </li>
+
+    <!-- Logout -->
+    <li class="bottom" style="--bg:#333;">
+      <a href="#">
+        <div class="icon"><ion-icon name="log-out-outline"></ion-icon></div>
+        <div class="text">Logout</div>
+      </a>
+    </li>
+  </ul>
+</div>

@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --clr: #14161e;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--clr);
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+    position: absolute;
+    width: 60px; /* más pequeño al estar cerrado */
+    height: 100vh;
+    background: #fff;
+    transition: 0.5s;
+    padding-left: 5px;
+    overflow: hidden;
+}
+
+.sidebar.active {
+    width: 220px; /* más pequeño al expandirse */
+}
+
+.sidebar ul {
+    position: relative;
+    height: 100vh;
+}
+
+.sidebar ul li {
+    position: relative;
+    list-style: none;
+}
+
+.sidebar ul li.active {
+    background: var(--clr);
+    border-top-left-radius: 40px;
+    border-bottom-left-radius: 40px;
+}
+.sidebar ul li.active::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    right: 0;
+    width: 15px;
+    height: 15px;
+    border-bottom-right-radius: 15px;
+    box-shadow: 5px 5px 0 5px var(--clr);
+    background: transparent;
+}
+.sidebar ul li.active::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    right: 0;
+    width: 15px;
+    height: 15px;
+    border-top-right-radius: 15px;
+    box-shadow: 5px -5px 0 5px var(--clr);
+    background: transparent;
+}
+
+.sidebar ul li.logo {
+    margin-bottom: 30px;
+}
+
+.sidebar ul li.logo .icon {
+    font-size: 1.5cm; /* más pequeño */
+    color: var(--clr);
+}
+
+.sidebar ul li.logo .text {
+    font-size: 0.9cm;
+    font-weight: 500;
+    color: var(--clr);
+}
+
+.sidebar ul li a {
+    position: relative;
+    display: flex;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.sidebar ul li a .icon {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 45px;
+    padding-left: 5px;
+    height: 50px; /* más bajo */
+    font-size: 1.2em; /* íconos más pequeños */
+    color: #333;
+    transition: 0.5s;
+}
+
+.sidebar ul li a .text {
+    position: relative;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    font-size: 14px; /* más pequeño */
+    color: #333;
+    padding-left: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05cm;
+    transition: 0.5s;
+}
+
+.sidebar ul li.active a .icon {
+    color: #fff;
+}
+.sidebar ul li:hover a .icon,
+.sidebar ul li:hover a .text {
+    color: var(--bg);
+}
+.sidebar ul li.active a .icon::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    width: 45px;
+    background: var(--bg);
+    border-radius: 50%;
+    transition: 0.5s;
+}
+.sidebar ul li:hover.active a .icon::before {
+    background: #fff;
+}
+
+/* ===== Parte inferior ===== */
+.bottom {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Imagen de perfil */
+.imgBx {
+    position: relative;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.imgBx img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ===== Botón Toggle ===== */
+.menutoggle {
+    position: fixed;   /* 👈 fijo en pantalla */
+    top: 15px;
+    right: 15px;       /* 👈 ahora a mano derecha */
+    width: 40px;
+    height: 40px;
+    background: #31a4ff;
+    z-index: 2000;     /* por encima del sidebar */
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+}
+
+.menutoggle::before {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 2px;
+    background: #fff;
+    transform: translateY(-6px);
+    transition: 0.5s;
+    box-shadow: 0 6px 0 #fff;
+}
+
+.menutoggle::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 2px;
+    background: #fff;
+    transform: translateY(6px);
+    transition: 0.5s;
+}
+
+.menutoggle.active::before {
+    transform: rotate(45deg) translateY(0px);
+    box-shadow: 0 0 0 #fff;
+}
+
+.menutoggle.active::after {
+    transform: rotate(-45deg) translateY(0px);
+}
+
